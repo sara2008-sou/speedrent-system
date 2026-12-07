@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpeedRent | Car Rental System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo">SpeedRent</span>
+      <span id="brand-sub" class="brand-sub">Fleet &amp; Reservation System</span>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Main navigation">
+      <button type="button" class="nav-btn active" data-view="fleet-view" id="nav-fleet">Browse Fleet</button>
+      <button type="button" class="nav-btn" data-view="bookings-view" id="nav-bookings">Bookings &amp; Receipts</button>
+      <button type="button" class="nav-btn" data-view="admin-view" id="nav-admin">Staff &amp; Admin</button>
+    </nav>
+
+    <button type="button" id="lang-toggle" class="lang-btn">عربي</button>
+  </header>
+
+  <main class="container">
+    <!-- FLEET SEARCH & BOOKING -->
+    <section id="fleet-view" class="view active">
+      <div class="hero-banner">
+        <h1 id="hero-title">Reserve Your Vehicle in Minutes</h1>
+        <p id="hero-desc">Real-time availability, automatic 14% VAT calculation, refundable security deposit, and instant receipts.</p>
+      </div>
+
+      <form id="filter-form" class="filter-bar">
+        <div class="field">
+          <label for="pickup-date" id="lbl-pickup">Pickup Date</label>
+          <input type="date" id="pickup-date" required />
+        </div>
+
+        <div class="field">
+          <label for="return-date" id="lbl-return">Return Date</label>
+          <input type="date" id="return-date" required />
+        </div>
+
+        <div class="field">
+          <label for="category-filter" id="lbl-category">Category</label>
+          <select id="category-filter">
+            <option value="ALL">All Categories</option>
+            <option value="Economy">Economy</option>
+            <option value="Sedan">Sedan</option>
+            <option value="SUV">SUV</option>
+            <option value="Luxury">Luxury</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="transmission-filter" id="lbl-transmission">Transmission</label>
+          <select id="transmission-filter">
+            <option value="ALL">All</option>
+            <option value="Automatic">Automatic</option>
+            <option value="Manual">Manual</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="max-rate" id="lbl-max-rate">Max Daily Rate (EGP): <span id="max-rate-val">4000</span></label>
+          <input type="range" id="max-rate" min="800" max="5000" step="50" value="4000" />
+        </div>
+      </form>
+
+      <div id="fleet-grid" class="fleet-grid"></div>
+
+      <!-- BOOKING FORM PANEL -->
+      <aside id="booking-panel" class="panel hidden">
+        <div class="panel-header">
+          <h2 id="booking-title">Complete Reservation</h2>
+          <button type="button" id="close-booking" class="btn-secondary">✕</button>
+        </div>
+
+        <form id="booking-form" class="booking-form">
+          <input type="hidden" id="selected-vehicle-id" />
+          <p id="selected-car-summary" class="selected-car-summary"></p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="cust-name" id="lbl-name">Full Name</label>
+              <input type="text" id="cust-name" required />
+            </div>
+            <div class="field">
+              <label for="cust-phone" id="lbl-phone">Phone Number</label>
+              <input type="tel" id="cust-phone" required />
+            </div>
+            <div class="field">
+              <label for="cust-email" id="lbl-email">Email</label>
+              <input type="email" id="cust-email" required />
+            </div>
+            <div class="field">
+              <label for="cust-license" id="lbl-license">Driving License No.</label>
+              <input type="text" id="cust-license" required />
+            </div>
+            <div class="field">
+              <label for="cust-age" id="lbl-age">Driver Age</label>
+              <input type="number" id="cust-age" min="18" max="90" value="25" required />
+            </div>
+            <div class="field">
+              <label for="payment-method" id="lbl-payment">Payment Method</label>
+              <select id="payment-method">
+                <option value="card">Bank Card</option>
+                <option value="cash">Cash</option>
+                <option value="wallet">Mobile Wallet</option>
+                <option value="InstaPay">InstaPay</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset class="extras-box">
+            <legend id="lbl-extras">Optional Daily Extras</legend>
+            <label class="checkbox-row">
+              <input type="checkbox" class="extra-cb" value="100" />
+              <span id="extra-gps">GPS Navigation (+100 EGP/day)</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" class="extra-cb" value="120" />
+              <span id="extra-seat">Child Safety Seat (+120 EGP/day)</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" class="extra-cb" value="150" />
+              <span id="extra-driver">Additional Driver (+150 EGP/day)</span>
+            </label>
+          </fieldset>
+
+          <div id="cost-breakdown" class="cost-box"></div>
+          <p id="booking-error" class="error-msg"></p>
+
+          <button type="submit" id="confirm-booking-btn" class="btn-primary">Confirm &amp; Generate Receipt</button>
+        </form>
+      </aside>
+    </section>
+
+    <!-- BOOKINGS & RECEIPTS -->
+    <section id="bookings-view" class="view">
+      <div class="section-head">
+        <h2 id="bookings-heading">Reservations &amp; Receipts</h2>
+        <p id="policy-note" class="muted">Free cancellation up to 24 hours before pickup; 1-day rental fee applies inside 24 hours.</p>
+      </div>
+      <div id="bookings-list" class="bookings-list"></div>
+
+      <article id="receipt-card" class="receipt-card hidden">
+        <div id="receipt-content"></div>
+        <div class="receipt-actions no-print">
+          <button type="button" id="print-receipt-btn" class="btn-primary">Print Receipt</button>
+          <button type="button" id="close-receipt-btn" class="btn-secondary">Close</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- STAFF & ADMIN -->
+    <section id="admin-view" class="view">
+      <div class="section-head">
+        <h2 id="admin-heading">Fleet &amp; Operations Management</h2>
+      </div>
+
+      <div id="admin-stats" class="stats-grid"></div>
+
+      <form id="add-vehicle-form" class="panel add-vehicle-form">
+        <h3 id="add-car-title">Add New Vehicle</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="new-brand">Brand</label>
+            <input type="text" id="new-brand" placeholder="Toyota" required />
+          </div>
+          <div class="field">
+            <label for="new-model">Model</label>
+            <input type="text" id="new-model" placeholder="Corolla" required />
+          </div>
+          <div class="field">
+            <label for="new-plate">Plate Number</label>
+            <input type="text" id="new-plate" placeholder="س ط ي 1234" required />
+          </div>
+          <div class="field">
+            <label for="new-category">Category</label>
+            <select id="new-category">
+              <option value="Economy">Economy</option>
+              <option value="Sedan">Sedan</option>
+              <option value="SUV">SUV</option>
+              <option value="Luxury">Luxury</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="new-transmission">Transmission</label>
+            <select id="new-transmission">
+              <option value="Automatic">Automatic</option>
+              <option value="Manual">Manual</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="new-rate">Daily Rate (EGP)</label>
+            <input type="number" id="new-rate" min="500" value="1500" required />
+          </div>
+          <div class="field">
+            <label for="new-deposit">Deposit (EGP)</label>
+            <input type="number" id="new-deposit" min="1000" value="3000" required />
+          </div>
+          <div class="field">
+            <label for="new-photo">Photo URL</label>
+            <input type="url" id="new-photo" placeholder="https://..." required />
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">Add Vehicle</button>
+      </form>
+
+      <div id="admin-fleet-table" class="admin-table-wrap"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
