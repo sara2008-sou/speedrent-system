@@ -1,0 +1,4 @@
+﻿reservation_id,vehicle_id,customer_name,customer_phone,customer_email,license_number,pickup_date,return_date,rental_days,extras_egp,subtotal_egp,vat_egp,total_egp,deposit_egp,payment_method,status
+SR-1001,VEH-001,Omar Khaled,+20 100 452 8810,omar.khaled@example.com,EG-DL-884120,2026-12-10,2026-12-13,3,300,4650,651.0,5301.0,3000,card,Confirmed
+SR-1002,VEH-002,Nadia Mahmoud,+20 112 908 3314,nadia.m@example.com,EG-DL-552910,2026-12-12,2026-12-15,3,0,5850,819.0,6669.0,4000,InstaPay,Pending
+SR-1003,VEH-004,Karim Ashraf,+20 122 319 7742,karim.ashraf@example.com,EG-DL-109443,2026-12-01,2026-12-04,3,600,12000,1680.0,13680.0,7500,wallet,Completed
