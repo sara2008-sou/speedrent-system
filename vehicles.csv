@@ -1,7 +1,0 @@
-﻿vehicle_id,plate_number,brand,model,year,category,transmission,seats,daily_rate_egp,deposit_egp,mileage_km,status,last_maintenance,next_maintenance_km,photo_url
-VEH-001,ق أ ص 4821,Hyundai,Elantra CN7,2024,Sedan,Automatic,5,1450,3000,18400,Available,2026-10-15,20000,https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=900&q=80
-VEH-002,س ن ر 9104,Toyota,Corolla Cross,2024,SUV,Automatic,5,1950,4000,22150,Available,2026-09-20,30000,https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80
-VEH-003,م ط ل 3370,Kia,Picanto,2023,Economy,Manual,4,950,2500,31200,Available,2026-11-01,40000,https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80
-VEH-004,ر هـ و 7725,Mercedes-Benz,C180,2024,Luxury,Automatic,5,3800,7500,11900,Available,2026-11-10,20000,https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=80
-VEH-005,د ب ع 5519,Nissan,Sunny,2023,Sedan,Automatic,5,1150,3000,28750,Maintenance,2026-12-03,30000,https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80
-VEH-006,ج ك م 6082,MG,HS,2024,SUV,Automatic,5,2100,4500,15600,Available,2026-10-25,20000,https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80
